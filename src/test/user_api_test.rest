@@ -1,0 +1,23 @@
+### Variáveis
+@baseUrl = http://localhost:3000
+
+#### Criar um Novo Usuário (POST)
+POST {{baseUrl}}/api/users/signup
+Content-Type: application/json
+
+{
+    "username": "Mestre",
+    "email": "mestre@email.com",
+    "password": "senha123"
+}
+
+###
+
+### Listar Todos os Usuários (GET)
+GET {{baseUrl}}/users
+
+###
+
+### Deletar um Usuário (DELETE)
+
+DELETE {{baseUrl}}/users/1

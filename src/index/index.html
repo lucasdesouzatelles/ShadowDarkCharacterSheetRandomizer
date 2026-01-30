@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Shadowdark - Meus Heróis</title>
+    <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap" rel="stylesheet">
+    <style>
+    /* Global e Fontes */
+    body { 
+        background-color: #000000; 
+        color: #f5f5f5; 
+        font-family: 'MedievalSharp', cursive; 
+        display: flex; 
+        justify-content: center; 
+        align-items: center; 
+        min-height: 100vh; 
+        margin: 0; 
+    }
+
+    /* Uniformizando fontes em inputs e botões */
+    input, button, table, select, textarea {
+        font-family: 'MedievalSharp', cursive !important;
+    }
+
+    .container { 
+        background-color: #000000; 
+        padding: 2.5rem; 
+        border: 2px solid #f5f5f5; 
+        border-radius: 0; 
+        width: 550px; 
+        text-align: center; 
+        position: relative; 
+    }
+
+    h2 { 
+        color: #f5f5f5; 
+        text-transform: uppercase; 
+        letter-spacing: 3px; 
+        margin-bottom: 20px;
+    }
+
+    input { 
+        width: 100%; 
+        padding: 12px; 
+        margin: 10px 0; 
+        background: #000000; 
+        border: 1px solid #f5f5f5; 
+        color: #f5f5f5; 
+        box-sizing: border-box; 
+        border-radius: 0; 
+        outline: none;
+    }
+
+    button { 
+        width: 100%; 
+        padding: 12px; 
+        background-color: #000000; 
+        color: #f5f5f5; 
+        border: 1px solid #f5f5f5; 
+        cursor: pointer; 
+        font-weight: bold; 
+        text-transform: uppercase; 
+        margin-top: 10px; 
+        border-radius: 0;
+        font-size: 1rem;
+        transition: all 0.2s;
+    }
+
+    button:hover { 
+        background-color: #f5f5f5; 
+        color: #000000; 
+    }
+
+    .hidden { display: none !important; }
+
+    /* Estilo da Tabela de Fichas */
+    table { 
+        width: 100%; 
+        border-collapse: collapse; 
+        margin-top: 20px; 
+    }
+
+    th { 
+        border-bottom: 2px solid #f5f5f5; 
+        padding: 12px; 
+        color: #f5f5f5; 
+        text-transform: uppercase;
+    }
+
+    td { 
+        border-bottom: 1px solid #444; 
+        padding: 12px; 
+        text-align: center; 
+    }
+
+    /* Botões menores de ação */
+    .btn-view { 
+        width: auto;
+        padding: 5px 15px; 
+        font-size: 0.8rem; 
+        margin: 2px;
+    }
+
+    /* Caixa de exibição da Ficha */
+    .sheet-box { 
+        text-align: left; 
+        background: #000; 
+        padding: 25px; 
+        border: 1px solid #f5f5f5; 
+        margin-top: 20px; 
+        border-radius: 0;
+    }
+
+    .stat-grid { 
+        display: grid; 
+        grid-template-columns: 1fr 1fr; 
+        gap: 20px; 
+        margin: 20px 0; 
+    }
+
+    .stat-item {
+        border-bottom: 1px solid #333;
+        padding-bottom: 5px;
+    }
+
+    .btn-top-right { 
+        width: auto; 
+        position: absolute; 
+        top: 15px; 
+        right: 15px; 
+        font-size: 0.7rem; 
+        padding: 5px 15px; 
+    }
+    </style>
+</head>
+<body>
+    <div id="section-login" class="container">
+        <h2>Login</h2>
+        <form id="form-login">
+            <input type="email" id="login-email" placeholder="E-mail" required>
+            <input type="password" id="login-pass" placeholder="Senha" required>
+            <button type="submit">Entrar na Masmorra</button>
+        </form>
+        <div class="toggle-link" onclick="irParaCadastro()">Registre-se aqui.</div>
+    </div>
+    <div id="section-signup" class="container hidden">
+        <h2>Criar Conta</h2>
+        <form id="form-signup">
+            <input type="email" id="signup-email" placeholder="E-mail" required>
+            <input type="password" id="signup-pass" placeholder="Senha" required>
+            <button type="submit">Registrar Aventureiro</button>
+        </form>
+        <div class="toggle-link" onclick="irParaLogin()">Voltar ao login.</div>
+    </div>
+    <div id="aba-lista" class="container hidden">
+        <h2>Seus Heróis</h2>
+        <button onclick="irParaGerador()" style="background-color: #181818; margin-bottom: 20px;"> CRIAR PERSONAGEM</button>
+    
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>NOME</th>
+                    <th>AÇÕES</th>
+                </tr>
+            </thead>
+            <tbody id="tabela-corpo">
+                </tbody>
+        </table>
+        <button onclick="irParaLogin()" style="background:#222; margin-top:30px; font-size:0.8rem;">SAIR DA CONTA</button>
+        <button onclick="deletarMinhaConta()" style="background: #000; color: #ff0000; border: 1px solid #ff0000; margin-top: 50px; font-size: 0.7rem;"> EXCLUIR MINHA CONTA PERMANENTEMENTE</button>
+    </div>
+    <div id="aba-gerador" class="container hidden">
+        <button class="btn-top-right" onclick="irParaLista()">VOLTAR</button>
+        <h2>Novo Herói</h2>
+        <p>Como se chamará sua lenda?</p>
+        <input type="text" id="char-name" placeholder="Nome do Personagem...">
+        <button onclick="gerarPersonagem()">GERAR AGORA</button>
+    </div>
+    <div id="aba-ficha" class="container hidden" style="width: 550px;">
+        <button class="btn-top-right" onclick="irParaLista()">VER TODOS</button>
+        <h2>Ficha Técnica</h2>
+        <div id="conteudo-ficha" class="sheet-box"></div>
+        <button onclick="irParaGerador()" style="background:#b30000">GERAR MAIS UM</button>
+    </div>
+<script>
+    let usuarioLogadoId = null;
+
+    function mostrarAba(idDesejado) {
+        const abas = ['section-login', 'section-signup', 'aba-lista', 'aba-gerador', 'aba-ficha'];
+        abas.forEach(id => document.getElementById(id).classList.add('hidden'));
+        document.getElementById(idDesejado).classList.remove('hidden');
+    }
+    function irParaCadastro() { mostrarAba('section-signup'); }
+    function irParaLogin() { mostrarAba('section-login'); }
+    function irParaGerador() { mostrarAba('aba-gerador'); }
+
+    async function irParaLista() {
+        try {
+            const res = await fetch(`/fichas/${usuarioLogadoId}`);
+            const fichas = await res.json();
+            
+            const corpo = document.getElementById('tabela-corpo');
+            corpo.innerHTML = '';
+
+            fichas.forEach(f => {
+    const idFicha = f.ficha_id || f.id;
+    corpo.innerHTML += `
+        <tr>
+            <td>${idFicha}</td>
+            <td>${f.nome}</td>
+            <td>
+                <button class="btn-view" onclick="verFichaEspecifica(${idFicha})">VER</button>
+                <button class="btn-view" style="background: #4a0404; color: white; border-color: #7a0606;" 
+                    onclick="deletarFicha(${idFicha})">EXCLUIR</button>
+            </td>
+        </tr>
+    `;
+});
+            mostrarAba('aba-lista');
+        } catch (e) { alert("Erro ao carregar lista."); }
+    }
+
+    document.getElementById('form-login').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+            const res = await fetch('/users/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    email: document.getElementById('login-email').value, 
+                    password: document.getElementById('login-pass').value 
+                })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                usuarioLogadoId = data.user.id;
+                irParaLista();
+            } else { alert(data.error); }
+        } catch (e) { alert("Erro de conexão."); }
+    });
+
+    async function gerarPersonagem() {
+    const nome = document.getElementById('char-name').value;
+    if (!nome) return alert("Dê um nome!");
+    
+    try {
+        const res = await fetch('/fichas/gerar', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ usuario_id: usuarioLogadoId, nome })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+            alert("Personagem criado!");
+            // Em vez de verFichaRecente, vamos direto para a específica
+            // usando o ID que o seu Controller já retorna (data.ficha_id)
+            await verFichaEspecifica(data.ficha_id);
+        } else {
+            alert("Erro: " + data.error);
+        }
+    } catch (e) { 
+        console.error(e);
+        alert("Erro ao gerar."); 
+    }
+}
+
+    async function verFichaRecente() {
+        const res = await fetch(`/fichas/${usuarioLogadoId}`);
+        const fichas = await res.json();
+        exibirFichaFinal(fichas[fichas.length - 1]);
+    }
+
+    async function verFichaEspecifica(idFicha) {
+        const res = await fetch(`/fichas/${usuarioLogadoId}`);
+        const fichas = await res.json();
+        const f = fichas.find(item => (item.ficha_id || item.id) == idFicha);
+        exibirFichaFinal(f);
+    }
+
+    async function deletarFicha(idFicha) {
+    if (!confirm("⚠️ Tem certeza que deseja banir este herói para o abismo?")) return;
+
+    try {
+        const rota = idFicha ? `/fichas/${idFicha}` : null;
+        
+        if (!idFicha) return alert("ID da ficha não encontrado.");
+
+        const res = await fetch(rota, {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' }
+        });
+
+        if (res.ok) {
+            alert("Personagem removido da história.");
+            await irParaLista(); 
+        } else {
+            const data = await res.json();
+            alert("Erro do Servidor: " + (data.error || "A rota DELETE não respondeu corretamente."));
+        }
+    } catch (e) {
+        console.error("Erro no Fetch:", e);
+        alert("Erro de conexão. Verifique se a rota DELETE existe no seu servidor.");
+    }
+}
+
+async function deletarMinhaConta() {
+    if (!confirm("🚨 ATENÇÃO: Isso apagará seu usuário e TODAS as suas fichas para sempre. Confirmar?")) return;
+
+    try {
+        const res = await fetch(`/users/${usuarioLogadoId}`, { method: 'DELETE' });
+        if (res.ok) {
+            alert("Conta excluída. Adeus, aventureiro.");
+            usuarioLogadoId = null;
+            irParaLogin();
+        } else {
+            alert("Erro ao excluir conta.");
+        }
+    } catch (e) {
+        alert("Erro de conexão.");
+    }
+}
+
+    function exibirFichaFinal(f) {
+    const display = document.getElementById('conteudo-ficha');
+    
+    // Lógica visual para o Ouro do Goblin
+    const exibicaoGP = (f.raca_nome === 'Goblin' || f.ancestralidade_id === 2) 
+        ? '<span style="color: #ff4444; font-weight: bold; font-size: 1.2rem;">X</span>' 
+        : `<span>${f.gp} po</span>`;
+
+    display.innerHTML = `
+        <h1 style="color: #b30000; margin: 0; text-align: center; font-family: 'Almendra', serif;">${f.nome}</h1>
+        <p style="text-align: center; color: #888; margin-bottom: 15px; text-transform: uppercase; font-size: 0.8rem;">
+            ${f.raca_nome} | ${f.classe_nome} | Nível ${f.nivel} | ${f.alinhamento}
+        </p>
+        
+        <div class="stat-grid">
+            <div class="stat-item"><strong>FOR</strong> <span>${f.forca}</span></div>
+            <div class="stat-item"><strong>INT</strong> <span>${f.inteligencia}</span></div>
+            <div class="stat-item"><strong>DES</strong> <span>${f.destreza}</span></div>
+            <div class="stat-item"><strong>SAB</strong> <span>${f.sabedoria}</span></div>
+            <div class="stat-item"><strong>CON</strong> <span>${f.constituicao}</span></div>
+            <div class="stat-item"><strong>CAR</strong> <span>${f.carisma}</span></div>
+        </div>
+
+        <div style="background: #1a1a1a; padding: 15px; border: 1px dashed #444; margin: 15px 0;">
+            <p style="margin: 5px 0;"><strong> TESOURO:</strong> ${exibicaoGP}</p>
+            <p style="margin: 5px 0;"><strong> EQUIPAMENTO:</strong> <small>${f.itens || 'Nenhum'}</small></p>
+            <p style="margin: 5px 0;"><strong> MAGIAS:</strong> <small>${f.magias || 'Nenhuma'}</small></p>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: #555;">
+            <span>PV MÁX: ${f.pv_max}</span>
+            <span>DIVINDADE: ${f.divin_nome || 'Nenhuma'}</span>
+            <span>ID: #${f.ficha_id}</span>
+        </div>
+    `;
+    mostrarAba('aba-ficha');
+}
+
+
+</script>
+</body>
+</html>
