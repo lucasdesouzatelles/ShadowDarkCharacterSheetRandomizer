@@ -8,7 +8,6 @@ const fichaServices = {
         const classe_id = Math.floor(Math.random() * 4) + 1;
         const divindade_id = Math.floor(Math.random() * 8) + 1;
 
-        // REGRA: 3d6 * 5 de ouro inicial. Se for Goblin (ID 2), moedas = 0.
         let moedasIniciais = (ancestralidade_id === 2) ? 0 : rollDice(3, 6) * 5;
 
         const novaFicha = {
@@ -26,11 +25,9 @@ const fichaServices = {
         const result = await FichaModel.create(novaFicha);
         const ficha_id = result.insertId;
 
-        // Equipamento inicial básico (Ex: Espada Longa ID 1 e Tocha ID 4)
         await FichaModel.vincularItem(ficha_id, 1, 1);
         await FichaModel.vincularItem(ficha_id, 4, 1);
         
-        // Se for Mago (ID 3), ganha uma magia aleatória de nível 1
         if (classe_id === 3) {
             const magiaSorteada = Math.floor(Math.random() * 4) + 1;
             await FichaModel.vincularMagia(ficha_id, magiaSorteada);

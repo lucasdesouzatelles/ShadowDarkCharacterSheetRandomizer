@@ -23,4 +23,4 @@ const deleteUser = async (usuario_id) => {
     return await UserModel.delete(usuario_id);
 };
 
-module.exports = { registerUser, loginUser, deleteUser }; // Não esqueça de exportar
+module.exports = { registerUser, loginUser, deleteUser }; 

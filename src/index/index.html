@@ -17,7 +17,7 @@
         margin: 0; 
     }
 
-    /* Uniformizando fontes em inputs e botões */
+    /* Uniformizando fontes */
     input, button, table, select, textarea {
         font-family: 'MedievalSharp', cursive !important;
     }
@@ -93,7 +93,7 @@
         text-align: center; 
     }
 
-    /* Botões menores de ação */
+    /* Botões menores*/
     .btn-view { 
         width: auto;
         padding: 5px 15px; 
@@ -255,8 +255,7 @@
 
         if (res.ok) {
             alert("Personagem criado!");
-            // Em vez de verFichaRecente, vamos direto para a específica
-            // usando o ID que o seu Controller já retorna (data.ficha_id)
+           
             await verFichaEspecifica(data.ficha_id);
         } else {
             alert("Erro: " + data.error);
@@ -326,7 +325,7 @@ async function deletarMinhaConta() {
     function exibirFichaFinal(f) {
     const display = document.getElementById('conteudo-ficha');
     
-    // Lógica visual para o Ouro do Goblin
+    // Lógica ouro do goblin 
     const exibicaoGP = (f.raca_nome === 'Goblin' || f.ancestralidade_id === 2) 
         ? '<span style="color: #ff4444; font-weight: bold; font-size: 1.2rem;">X</span>' 
         : `<span>${f.gp} po</span>`;
